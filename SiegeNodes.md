@@ -71,6 +71,26 @@ The file gets passed to the [ReaderWriterSiegeNodeList](https://github.com/OpenS
 
 ### ReaderWriterSiegeNodeList
 
+When this reader writer is created, the constructor parses out all the nodes mesh file names and their corresponding guid. This lets us do a look up for guid to mesh filename.
+
+Two internal variables are currently defined when each region is loaded.
+```cpp
+// while the map is loading doorMap stores the value of a node guid against the door entries for it defined in the nodes.gas file
+std::unordered_multimap<uint32_t, DoorEntry> doorMap;
+
+// since connections are defined multiple times - we have to keep track of the nodes we have completed loading
+std::set<uint32_t> completeSet;
+```
+After parsing out the door entries, the loader moves to attempting to load the mesh file itself - OSG caching is enabled to prevent multiple loads. For each mesh that gets loaded we have a unique transform that the mesh falls under. During this load process every single transform is placed in sibling to the Group at the top of the graph. You can visualize the graph as such:
+```
+TopGroup -> WorldGroup -> RegionGroup -> List of all nodes belonging to that region without parent child relationship
+```
+After loading all of the transforms into the region we have a recursive function that makes all of the node connections. It is very important to note that no parent / child relationship exists between nodes. When nodes are it starts with the ``target_node`` in the region and begins to iterate from there. So if the ```target_node``` fails to load then the rest of the region will entirely fail to load. You can define any ```target_node``` to begin construction from.
+
+It's important to note that the graph never changes structure. There is always a flat list of nodes in the Region group. This allows you to eject and import nodes without the potential of having a critical connection ejected.
+
+
+
  
 
 
