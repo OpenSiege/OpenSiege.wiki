@@ -85,7 +85,7 @@ After parsing out the door entries, the loader moves to attempting to load the m
 ```
 TopGroup -> WorldGroup -> RegionGroup -> List of all nodes belonging to that region without parent child relationship
 ```
-After loading all of the transforms into the region we have a recursive function that makes all of the node connections. It is very important to note that no parent / child relationship exists between nodes. When nodes are it starts with the ``target_node`` in the region and begins to iterate from there. So if the ```target_node``` fails to load then the rest of the region will entirely fail to load. You can define any ```target_node``` to begin construction from.
+After loading all of the transforms into the region we have a recursive function that makes all of the node connections. It is very important to note that no parent / child relationship exists between nodes. When nodes are loaded it starts with the ``target_node`` in the region and begins to iterate from there. So if the ```target_node``` fails to load then the rest of the region will entirely fail to load. You can define any ```target_node``` to begin construction from.
 
 It's important to note that the graph never changes structure. There is always a flat list of nodes in the Region group. This allows you to eject and import nodes without the potential of having a critical connection ejected.
 
